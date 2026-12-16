@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pt
+weights/
+script/example/runs/
+script/train/runs/**/*.pt
+.DS_Store
