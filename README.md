@@ -26,7 +26,7 @@ Python >= 3.9 and PyTorch >= 2.3 are required. A GPU is optional; every example 
 
 ## Pretrained weights
 
-Download `best_model.pt` from the release page (GitHub Release / Zenodo: `<DOI or URL here>`) and place it at `weights/best_model.pt`. The file is a `state_dict` for the `small` model.
+Download `best_model.pt` from Zenodo (https://doi.org/10.5281/zenodo.25275237) and place it at `weights/best_model.pt`.
 
 ## Examples
 
