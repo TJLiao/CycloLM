@@ -37,16 +37,53 @@ cd script/example
 python 01_score_pll.py
 ```
 
-| Script | Purpose | Main output |
-|---|---|---|
-| `01_score_pll.py` | Pseudo-log-likelihood (PLL) of sequences in Test 1 and Test 2 | `runs/pll/pll_<dataset>.tsv` |
-| `02_extract_embeddings.py` | Mean-pooled 480-d sequence embeddings, with the true type and with MC/SS/IP forced | `runs/embeddings/*.npy` |
-| `03_generate_sequences.py` | Unconditional iterative generation, 100 sequences per length (5-16) for MC, SS and IP | `runs/generation/*.tsv` |
-| `04_generate_fixed_core.py` | Linker generation around a fixed core (default `ACDEF`, MC, length 10) | `runs/fixed_core_ACDEF/linker_sequences.tsv` |
-| `05_optimize_icm.py` | Greedy iterated conditional modes (ICM) optimization of free positions, 2000 seeds | `runs/icm/*_icm_candidates.tsv` |
-| `06_optimize_icm_random_start.py` | ICM from random starting points (`INIT_MODE` = `sample` or `uniform`) to reach more local optima | `runs/icm_random_start/*.tsv` |
-| `07_generate_single_pass.py` | Single-pass generation: all positions predicted in one forward pass and sampled independently | `runs/generation_single_pass/*.tsv` |
-| `08_optimize_single_pass.py` | Single-pass optimization of free positions (argmax at `TEMPERATURE` 0, sampling above 0) | `runs/single_pass/*.tsv` |
+<table>
+  <tr>
+    <th width="25%">Script</th>
+    <th width="50%">Purpose</th>
+    <th width="25%">Main output</th>
+  </tr>
+  <tr>
+    <td><code>01_score_pll.py</code></td>
+    <td>Pseudo-log-likelihood (PLL) of sequences in Test 1 and Test 2</td>
+    <td><code>runs/pll/pll_&lt;dataset&gt;.tsv</code></td>
+  </tr>
+  <tr>
+    <td><code>02_extract_embeddings.py</code></td>
+    <td>Mean-pooled 480-d sequence embeddings, with the true type and with MC/SS/IP forced</td>
+    <td><code>runs/embeddings/*.npy</code></td>
+  </tr>
+  <tr>
+    <td><code>03_generate_sequences.py</code></td>
+    <td>Unconditional iterative generation, 100 sequences per length (5-16) for MC, SS and IP</td>
+    <td><code>runs/generation/*.tsv</code></td>
+  </tr>
+  <tr>
+    <td><code>04_generate_fixed_core.py</code></td>
+    <td>Linker generation around a fixed core (default ACDEF, MC, length 10)</td>
+    <td><code>runs/fixed_core_ACDEF/linker_sequences.tsv</code></td>
+  </tr>
+  <tr>
+    <td><code>05_optimize_icm.py</code></td>
+    <td>Greedy iterated conditional modes (ICM) optimization of free positions, 2000 seeds</td>
+    <td><code>runs/icm/*_icm_candidates.tsv</code></td>
+  </tr>
+  <tr>
+    <td><code>06_optimize_icm_random_start.py</code></td>
+    <td>ICM from random starting points (INIT_MODE = sample or uniform) to reach more local optima</td>
+    <td><code>runs/icm_random_start/*.tsv</code></td>
+  </tr>
+  <tr>
+    <td><code>07_generate_single_pass.py</code></td>
+    <td>Single-pass generation: all positions predicted in one forward pass and sampled independently</td>
+    <td><code>runs/generation_single_pass/*.tsv</code></td>
+  </tr>
+  <tr>
+    <td><code>08_optimize_single_pass.py</code></td>
+    <td>Single-pass optimization of free positions (argmax at TEMPERATURE 0, sampling above 0)</td>
+    <td><code>runs/single_pass/*.tsv</code></td>
+  </tr>
+</table>
 
 All output tables include `pll` and `pll_per_aa`.
 
