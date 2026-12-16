@@ -37,53 +37,16 @@ cd script/example
 python 01_score_pll.py
 ```
 
-<table>
-  <tr>
-    <th width="25%">Script</th>
-    <th width="50%">Purpose</th>
-    <th width="25%">Main output</th>
-  </tr>
-  <tr>
-    <td><code>01_score_pll.py</code></td>
-    <td>Pseudo-log-likelihood (PLL) of sequences in Test 1 and Test 2</td>
-    <td><code>runs/pll/pll_&lt;dataset&gt;.tsv</code></td>
-  </tr>
-  <tr>
-    <td><code>02_extract_embeddings.py</code></td>
-    <td>Mean-pooled 480-d sequence embeddings, with the true type and with MC/SS/IP forced</td>
-    <td><code>runs/embeddings/*.npy</code></td>
-  </tr>
-  <tr>
-    <td><code>03_generate_sequences.py</code></td>
-    <td>Unconditional iterative generation, 100 sequences per length (5-16) for MC, SS and IP</td>
-    <td><code>runs/generation/*.tsv</code></td>
-  </tr>
-  <tr>
-    <td><code>04_generate_fixed_core.py</code></td>
-    <td>Linker generation around a fixed core (default ACDEF, MC, length 10)</td>
-    <td><code>runs/fixed_core_ACDEF/linker_sequences.tsv</code></td>
-  </tr>
-  <tr>
-    <td><code>05_optimize_icm.py</code></td>
-    <td>Greedy iterated conditional modes (ICM) optimization of free positions, 2000 seeds</td>
-    <td><code>runs/icm/*_icm_candidates.tsv</code></td>
-  </tr>
-  <tr>
-    <td><code>06_optimize_icm_random_start.py</code></td>
-    <td>ICM from random starting points (INIT_MODE = sample or uniform) to reach more local optima</td>
-    <td><code>runs/icm_random_start/*.tsv</code></td>
-  </tr>
-  <tr>
-    <td><code>07_generate_single_pass.py</code></td>
-    <td>Single-pass generation: all positions predicted in one forward pass and sampled independently</td>
-    <td><code>runs/generation_single_pass/*.tsv</code></td>
-  </tr>
-  <tr>
-    <td><code>08_optimize_single_pass.py</code></td>
-    <td>Single-pass optimization of free positions (argmax at TEMPERATURE 0, sampling above 0)</td>
-    <td><code>runs/single_pass/*.tsv</code></td>
-  </tr>
-</table>
+| Script | Purpose |
+|---|---|
+| `01_score_pll.py` | Pseudo-log-likelihood (PLL) of sequences in Test 1 and Test 2 |
+| `02_extract_embeddings.py` | Mean-pooled 480-d sequence embeddings, with the true type and with MC/SS/IP forced |
+| `03_generate_sequences.py` | Unconditional iterative generation, 100 sequences per length (5-16) for MC, SS and IP |
+| `04_generate_fixed_core.py` | Linker generation around a fixed core (default ACDEF, MC, length 10) |
+| `05_optimize_icm.py` | Greedy iterated conditional modes (ICM) optimization of free positions, 2000 seeds |
+| `06_optimize_icm_random_start.py` | ICM from random starting points (INIT_MODE = sample or uniform) to reach more local optima |
+| `07_generate_single_pass.py` | Single-pass generation: all positions predicted in one forward pass and sampled independently |
+| `08_optimize_single_pass.py` | Single-pass optimization of free positions (argmax at TEMPERATURE 0, sampling above 0) |
 
 All output tables include `pll` and `pll_per_aa`.
 
